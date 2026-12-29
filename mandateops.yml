@@ -1,3 +1,2 @@
 suite: "npm --prefix audit ci --no-audit --no-fund && npm --prefix audit exec -- tsx --test audit/erpnext-concurrent-payment.test.ts"
-stack:
-  compose: docker-compose.audit.yml
+stack: docker-compose.audit.yml

@@ -1,0 +1,42 @@
+services:
+  mariadb:
+    image: mariadb@sha256:75079c0fb96894284d00d035bc4bef94234814f6f6c28b79877bc69d3285d760
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --skip-character-set-client-handshake
+      - --skip-innodb-read-only-compressed
+    environment:
+      MYSQL_ROOT_PASSWORD: admin
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-padmin"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  redis:
+    image: redis@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 5s
+      retries: 20
+
+  erpnext:
+    image: frappe/erpnext@sha256:d620348e8af0ea589de443f7a23cc2db14bb82d20693a0b234b97e48dd121fb7
+    depends_on:
+      mariadb:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./audit/start-erpnext.sh:/usr/local/bin/start-erpnext.sh:ro
+    command: ["bash", "/usr/local/bin/start-erpnext.sh"]
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf -H 'Host: audit.localhost' http://127.0.0.1:8000/api/method/ping || exit 1"]
+      interval: 3s
+      timeout: 5s
+      retries: 120
+      start_period: 30s

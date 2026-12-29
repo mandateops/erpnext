@@ -1,0 +1,10 @@
+{
+  "name": "erpnext-mandateops-audit",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@mandateops/audit": "0.7.36",
+    "@mandateops/cli": "0.7.36",
+    "tsx": "4.20.3"
+  }
+}

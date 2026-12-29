@@ -43,5 +43,4 @@ export default defineConfig({
   },
   drainMs: 1000,
   testBudgetMs: 180000,
-  hostCommand: [path.join(dir, "node_modules", ".bin", "mandateops")],
 });

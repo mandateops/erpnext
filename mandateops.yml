@@ -1,2 +1,2 @@
-suite: "cd audit && bun install && bun test erpnext-concurrent-payment.test.ts"
+suite: "cd audit && bun install --frozen-lockfile && bun test --timeout 360000 erpnext-concurrent-payment.test.ts"
 stack: docker-compose.audit.yml

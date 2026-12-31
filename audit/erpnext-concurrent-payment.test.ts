@@ -4,6 +4,8 @@ import { Action, auditRun } from "@mandateops/audit";
 import config from "./audit.config.js";
 
 const TODAY = new Date().toISOString().slice(0, 10);
+const DUE_DATE = new Date(Date.parse(TODAY) + 7 * 24 * 60 * 60 * 1000)
+  .toISOString().slice(0, 10);
 
 async function apiJson(
   baseUrl: string,
@@ -88,7 +90,8 @@ async function createSubmittedInvoice(
         currency: "USD",
         conversion_rate: 1,
         posting_date: TODAY,
-        due_date: TODAY,
+        set_posting_time: 1,
+        due_date: DUE_DATE,
         debit_to: accounts.debitTo,
         items: [
           {
